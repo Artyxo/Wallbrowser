@@ -15,6 +15,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unzip project if it was uploaded as a zip
+        run: |
+          if ! find . -name settings.gradle.kts | grep -q .; then
+            z=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+            if [ -n "$z" ]; then
+              echo "Extracting $z"
+              unzip -q -o "$z" -d _project
+            fi
+          fi
+
       - name: Locate Gradle project
         id: find
         run: |
